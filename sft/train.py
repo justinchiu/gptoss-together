@@ -134,6 +134,7 @@ def main():
         lr_scheduler_type="cosine_with_min_lr",
         lr_scheduler_kwargs={"min_lr_rate": 0.1},
         dataset_num_proc=num_proc,
+        gradient_checkpointing=False,  # Disable gradient checkpointing as we're using FSDP's activation checkpointing
     )
 
     # Train model with optional profiling
